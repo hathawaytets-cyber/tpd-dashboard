@@ -29,7 +29,7 @@ export const HANDLER_LABEL: Record<Handler, string> = {
   ia_director: "IA Director (complaint against an IA member)",
   deputy_chief: "Deputy Chief (complaint against the IA Director)",
   chief: "Chief of Police (complaint against the Deputy Chief)",
-  external: "Outside authority (complaint against the Chief)",
+  external: "Held: complaint against the Chief (IA-07)",
 };
 
 export const FINDINGS: { key: Finding; label: string; meaning: string }[] = [

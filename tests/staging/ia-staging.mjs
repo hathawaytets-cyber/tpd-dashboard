@@ -473,8 +473,9 @@ async function conflictsAndDiscipline(C) {
   await must(T.d, "ia_assign", { p_case: C.ord, p_investigator: ID.g, p_conflict_check: "No link to the accused." }, "assign g");
 
   head("escalation paths");
-  await must(T.b, "ia_accept_intake", { p_case: C.chief, p_accused: null, p_note: "Referred to the server's outside authority." }, "chief referral");
-  check("complaint against the Chief is recorded as an external referral and closed", caseRow(C.chief, "status = 'referred_external' and handler = 'external'") === "t");
+  check("IA-07: a complaint against the Chief cannot be referred or closed while the outside authority is undesignated",
+    denied(await rpc(T.b, "ia_accept_intake", { p_case: C.chief, p_accused: null, p_note: "Referred to the server's outside authority." })));
+  check("IA-07: the Chief complaint stays held at intake with the Deputy Chief as custodian", caseRow(C.chief, "status = 'intake' and handler = 'external' and closed_at is null") === "t");
   check("complaint against the Deputy Chief cannot be handled by the Deputy Chief", denied(await rpc(T.b, "ia_accept_intake", { p_case: C.dc, p_accused: null, p_note: "Deputy Chief tries to handle own case." })));
   await must(T.a, "ia_accept_intake", { p_case: C.dc, p_accused: null, p_note: "Chief takes the Deputy Chief complaint." }, "dc case");
   check("only the Chief can investigate a Deputy Chief complaint", denied(await rpc(T.a, "ia_assign", { p_case: C.dc, p_investigator: ID.d, p_conflict_check: "Trying to hand it to IA." })));

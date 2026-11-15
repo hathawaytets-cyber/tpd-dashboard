@@ -459,6 +459,19 @@ do $$ begin
   assert not pg_temp.sees('c', 'tx_major'), 'without a verified link the Major stays excluded';
 end $$;
 
+-- 9c. IA-07: a complaint against the Chief stays held at intake (not referred, not closed).
+set role authenticated;
+select pg_temp.as_user('b');
+do $$ begin
+  assert pg_temp.fails(format('select tpd.ia_accept_intake(%L, null, %L)', pg_temp.id('case_chief'), 'Referring to the outside authority.'), '%held at intake%'), 'Chief complaint cannot be referred or closed (IA-07)';
+  assert (select status = 'intake' and handler = 'external' and closed_at is null from tt.ia_cases where id = pg_temp.id('case_chief')), 'Chief complaint stays open in intake';
+end $$;
+reset role;
+do $$ begin
+  assert pg_temp.sees('b', 'case_chief'), 'the Deputy Chief keeps custody of the record';
+  assert not pg_temp.sees('a', 'case_chief'), 'the accused Chief never sees it';
+end $$;
+
 -- 10. Notifications carry no case content, and nothing reaches tpd.audit_log.
 do $$ begin
   assert not exists (select 1 from information_schema.columns where table_schema = 'tpd' and table_name = 'ia_notifications' and column_name in ('summary', 'body', 'message', 'detail')), 'notifications have no content column';

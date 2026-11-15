@@ -112,7 +112,10 @@ export function IaCase() {
       show: c.status === "intake" && d.me.is_lead,
       spec: {
         title: "Review intake",
-        description: "Link the verified member if the complaint identifies one. Linking can escalate the case to the authority named in IA §5; it never widens who can see it.",
+        description:
+          c.handler === "external"
+            ? "This complaint names the Chief of Police. It stays held at intake until leadership formally designates the authority above the department (IA §5, IA-07). Accept only if the verified member is someone else."
+            : "Link the verified member if the complaint identifies one. Linking can escalate the case to the authority named in IA §5; it never widens who can see it.",
         confirm: "Accept for assignment",
         fields: [
           { name: "accused", label: "Member named in the complaint", type: "select", options: [], hint: c.reported_officer ? `Complainant wrote: “${c.reported_officer}”` : "Leave empty if the member is not identified yet." },

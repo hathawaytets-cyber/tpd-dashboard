@@ -94,7 +94,7 @@ live Supabase project, no secrets set.** The public form says "not connected" un
 - **IA-04** Which timezone is "the same day" for bodycam preservation? [24 hours from receipt; ties to PC-14.]
 - **IA-05** How is written notice delivered and evidenced? [Investigator records method and time as an attestation.]
 - **IA-06** What may a complainant learn? [Received / under review / closed, plus a statement the Deputy Chief approves.]
-- **IA-07** Complaint against the Chief: who investigates? [Deputy Chief records an external referral only.]
+- **IA-07** Complaint against the Chief: who investigates? [dede, 2026-11-15: no escalation until the authority above the department is formally designated. The complaint is kept and held at intake; the Deputy Chief has custody of the record; it cannot be referred, investigated or closed.]
 - **IA-08** Do escalated cases (handled by the Deputy Chief or Chief) need Director review? [No.]
 - **IA-09** Complaint against the Major X-201, who oversees IA? [Handled by the Deputy Chief, like a complaint against the Director: IA reports to the Major (§2) and §5 bars investigating your own supervisor. Changed 2026-11-14.]
 - **IA-10** Exact Garrity warning text. [Not in the SOP; recorded as an attestation that it was given.]

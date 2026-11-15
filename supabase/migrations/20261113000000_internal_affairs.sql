@@ -415,7 +415,7 @@ language sql stable security definer set search_path = '' as $$
     when 'ia_director' then tpd.ia_appointee('director')
     when 'deputy_chief' then tpd.ia_holder('deputy_chief')
     when 'chief' then tpd.ia_holder('chief')
-    when 'external' then tpd.ia_holder('deputy_chief') -- records the referral only (IA-07)
+    when 'external' then tpd.ia_holder('deputy_chief') -- custody only: held at intake until the authority is designated (IA-07)
   end
 $$;
 
@@ -891,6 +891,10 @@ begin
      and not (c.routing_basis = 'text_match' and p_accused is not null) then
     h := c.handler;
   end if;
+  -- IA-07 (dede, 2026-11-15): the SOP sends complaints against the Chief to "the next authority above the
+  -- department", which has not been formally designated. Until it is, such a case stays held at intake: it is
+  -- kept, the Deputy Chief keeps custody of the record, and nothing is referred, investigated or closed.
+  perform tpd.ia_require(h <> 'external', 'Complaints against the Chief stay held at intake until leadership formally designates the authority above the department (IA §5, IA-07)', '22023');
   update tpd.ia_cases set accused_id = coalesce(p_accused, accused_id), handler = h,
     routing_basis = case when coalesce(p_accused, c.accused_id) is not null then 'verified' else c.routing_basis end,
     provisional_excluded = case when c.routing_basis = 'text_match' and p_accused is not null then '{}' else c.provisional_excluded end,
